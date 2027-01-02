@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "13.0.5"
+    PostgrestVersion: "17.2"
   }
   graphql_public: {
     Tables: {
@@ -89,7 +89,6 @@ export type Database = {
           card_number: string
           card_type: string
           created_at: string | null
-          cvv: string
           expiry_month: number
           expiry_year: number
           id: string
@@ -102,7 +101,6 @@ export type Database = {
           card_number: string
           card_type: string
           created_at?: string | null
-          cvv: string
           expiry_month: number
           expiry_year: number
           id?: string
@@ -115,7 +113,6 @@ export type Database = {
           card_number?: string
           card_type?: string
           created_at?: string | null
-          cvv?: string
           expiry_month?: number
           expiry_year?: number
           id?: string
@@ -398,10 +395,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      get_user_id: {
-        Args: Record<PropertyKey, never>
-        Returns: string
-      }
+      [_ in never]: never
     }
     Enums: {
       [_ in never]: never

@@ -1,12 +1,13 @@
 "use client";
 
+import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 
-export default function CheckInboxPage() {
+function CheckInboxContent() {
   const searchParams = useSearchParams();
   const email = searchParams.get("email");
 
@@ -33,5 +34,13 @@ export default function CheckInboxPage() {
         </Card>
       </div>
     </div>
+  );
+}
+
+export default function CheckInboxPage() {
+  return (
+    <Suspense>
+      <CheckInboxContent />
+    </Suspense>
   );
 }

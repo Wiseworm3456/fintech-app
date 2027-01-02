@@ -118,6 +118,7 @@ export async function createAccount(accountData: {
 }
 
 // Transaction Queries
+// Row Level Security already limits transactions to the signed-in user's accounts.
 export async function getUserTransactions(userId: string, limit: number = 10): Promise<Transaction[]> {
   const { data, error } = await supabase
     .from('transactions')
@@ -126,7 +127,6 @@ export async function getUserTransactions(userId: string, limit: number = 10): P
       from_account:accounts!from_account_id(user_id),
       to_account:accounts!to_account_id(user_id)
     `)
-    .or(`from_account.user_id.eq.${userId},to_account.user_id.eq.${userId}`)
     .order('created_at', { ascending: false })
     .limit(limit);
 
@@ -332,7 +332,6 @@ export async function getNetWorthHistory(userId: string, days: number = 30) {
         from_account:accounts!from_account_id(user_id),
         to_account:accounts!to_account_id(user_id)
       `)
-      .or(`from_account.user_id.eq.${userId},to_account.user_id.eq.${userId}`)
       .gte('created_at', new Date(Date.now() - days * 24 * 60 * 60 * 1000).toISOString())
       .order('created_at', { ascending: true });
 
@@ -433,7 +432,6 @@ export async function getExpensesByCategory(userId: string, startDate?: string, 
         from_account:accounts!from_account_id(user_id),
         to_account:accounts!to_account_id(user_id)
       `)
-      .or(`from_account.user_id.eq.${userId},to_account.user_id.eq.${userId}`)
       .eq('transaction_type', 'withdrawal')
       .gte('created_at', startDate || new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString())
       .lte('created_at', endDate || new Date().toISOString())
@@ -463,7 +461,6 @@ export async function getMonthlySpending(userId: string, year: number, month: nu
         from_account:accounts!from_account_id(user_id),
         to_account:accounts!to_account_id(user_id)
       `)
-      .or(`from_account.user_id.eq.${userId},to_account.user_id.eq.${userId}`)
       .eq('transaction_type', 'withdrawal')
       .gte('created_at', startDate)
       .lte('created_at', endDate);
@@ -493,7 +490,6 @@ export async function getCashFlowAnalysis(userId: string, days: number = 30) {
         from_account:accounts!from_account_id(user_id),
         to_account:accounts!to_account_id(user_id)
       `)
-      .or(`from_account.user_id.eq.${userId},to_account.user_id.eq.${userId}`)
       .gte('created_at', startDate)
       .lte('created_at', endDate)
       .order('created_at', { ascending: true });
